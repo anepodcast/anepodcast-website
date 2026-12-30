@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Absolutely No Excuses Podcast — real conversations, culture, entertainment and perspectives. Powered by Bey Mirror Media.">
+  <title>Absolutely No Excuses Podcast | ANE</title>
+
+  <style>
+    :root {
+      --black: #101010;
+      --panel: #191b19;
+      --green: #075B43;
+      --bright: #16a477;
+      --champagne: #E7D5AD;
+      --white: #f8f6f0;
+      --muted: #aaa99f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .announcement {
+      background: var(--green);
+      color: var(--champagne);
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 7%;
+      border-bottom: 1px solid #30332e;
+      position: sticky;
+      top: 0;
+      background: rgba(16,16,16,.96);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span { color: var(--champagne); }
+
+    nav { display: flex; gap: 25px; }
+
+    nav a {
+      color: #ddd;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    nav a:hover { color: var(--champagne); }
+
+    .hero {
+      min-height: 590px;
+      padding: 110px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 85% 40%, rgba(7,91,67,.48), transparent 48%),
+        linear-gradient(115deg, #101010 45%, #15251e);
+      border-bottom: 1px solid #30332e;
+    }
+
+    .hero-content { max-width: 780px; }
+
+    .eyebrow {
+      color: var(--champagne);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 94px);
+      line-height: .99;
+      letter-spacing: -5px;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    h1 span { color: var(--champagne); }
+
+    .hero p {
+      max-width: 540px;
+      color: #c5c5bd;
+      font-size: 17px;
+      margin-bottom: 34px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--champagne);
+      color: var(--black);
+      padding: 15px 25px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    section { padding: 85px 8%; }
+
+    .section-label {
+      color: var(--bright);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 49px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .featured {
+      background: #171b18;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      min-height: 320px;
+      border: 1px solid #303b32;
+    }
+
+    .featured-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #075B43, #101010);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .featured-art strong {
+      font-size: clamp(35px, 6vw, 65px);
+      line-height: 1;
+      color: var(--champagne);
+      letter-spacing: -3px;
+    }
+
+    .featured-copy {
+      padding: 45px;
+      align-self: center;
+    }
+
+    .featured-copy p {
+      color: var(--muted);
+      margin: 15px 0 25px;
+    }
+
+    .shows {
+      background: #141614;
+    }
+
+    .show-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .show-card {
+      padding: 32px;
+      min-height: 185px;
+      background: var(--panel);
+      border: 1px solid #343a34;
+      transition: .2s;
+    }
+
+    .show-card:hover {
+      border-color: var(--bright);
+      transform: translateY(-3px);
+    }
+
+    .show-card .number {
+      color: var(--bright);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .show-card h3 {
+      color: var(--champagne);
+      font-size: 23px;
+      margin: 12px 0 8px;
+    }
+
+    .show-card p { color: var(--muted); font-size: 14px; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-mark {
+      background: linear-gradient(145deg, #075B43, #111);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 35px;
+    }
+
+    .about-mark strong {
+      font-size: clamp(55px, 8vw, 95px);
+      letter-spacing: -6px;
+      color: var(--champagne);
+    }
+
+    .about p { color: var(--muted); margin-bottom: 18px; }
+
+    .contact {
+      background: var(--green);
+      text-align: center;
+    }
+
+    .contact .section-label { color: var(--champagne); }
+    .contact p { color: #e0e8e2; margin: 15px auto 28px; max-width: 550px; }
+    .contact .button { background: var(--champagne); }
+
+    footer {
+      padding: 35px 8%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer strong { color: var(--champagne); }
+
+    @media (max-width: 700px) {
+      header { flex-direction: column; gap: 15px; padding: 18px; }
+      nav { gap: 13px; flex-wrap: wrap; justify-content: center; }
+      nav a { font-size: 9px; }
+      .hero { padding: 85px 7%; min-height: 490px; }
+      h1 { letter-spacing: -3px; }
+      section { padding: 65px 7%; }
+      .featured, .about { grid-template-columns: 1fr; }
+      .featured-copy { padding: 30px; }
+      .show-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    Real Conversations. Real Perspectives. Absolutely No Excuses.
+  </div>
+
+  <header>
+    <a href="#" class="logo">ANE<span>.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#shows">Shows</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Welcome to the ANE Experience</div>
+        <h1>Absolutely<br><span>No Excuses.</span></h1>
+        <p>
+          Unfiltered conversations. Unexpected perspectives.
+          Culture, entertainment, relationships and real life.
+          This is where the conversation gets real.
+        </p>
+        <a href="#shows" class="button">Explore the Network →</a>
+      </div>
+    </section>
+
+    <section id="latest">
+      <div class="section-label">The ANE Experience</div>
+      <h2>More Than A Podcast.</h2>
+      <p class="intro">
+        A platform for conversations that entertain, challenge,
+        inspire and keep the discussion going.
+      </p>
+
+      <div class="featured">
+        <div class="featured-art">
+          <strong>THE<br>ANE<br>NETWORK.</strong>
+        </div>
+        <div class="featured-copy">
+          <div class="section-label">Independent. Authentic. Unfiltered.</div>
+          <h2>There's Always More To The Story.</h2>
+          <p>
+            From pop culture to personal growth, ANE brings
+            different voices and perspectives to the table.
+            Pull up a seat and join the conversation.
+          </p>
+          <a href="#shows" class="button">Discover Our Shows</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shows" id="shows">
+      <div class="section-label">Original Programming</div>
+      <h2>Explore Our Shows.</h2>
+      <p class="intro">
+        Different conversations. Different perspectives.
+        One network.
+      </p>
+
+      <div class="show-grid">
+        <article class="show-card">
+          <div class="number">01 / CULTURE & CONVERSATION</div>
+          <h3>Absolutely No Excuses</h3>
+          <p>The flagship show covering culture, entertainment,
+          relationships and everyday life.</p>
+        </article>
+
+        <article class="show-card">
+          <div class="number">02 / THE DISCUSSION</div>
+          <h3>Petty or Not?</h3>
+          <p>Where opinions collide and the audience gets
+          to decide who's right.</p>
+        </article>
+
+        <article class="show-card">
+          <div class="number">03 / EXCLUSIVE INTERVIEWS</div>
+          <h3>Behind the Mic</h3>
+          <p>Personal stories, creative journeys and conversations
+          with interesting voices.</p>
+        </article>
+
+        <article class="show-card">
+          <div class="number">04 / WELLNESS</div>
+          <h3>Sis, Let's Talk Health</h3>
+          <p>Real conversations about health, wellness
+          and taking care of ourselves.</p>
+        </article>
+
+        <article class="show-card">
+          <div class="number">05 / CULTURE & COMMENTARY</div>
+          <h3>Messy Mondays</h3>
+          <p>Starting the week with conversation, commentary
+          and a little bit of mess.</p>
+        </article>
+
+        <article class="show-card">
+          <div class="number">06 / COMMUNITY</div>
+          <h3>Dear ANE Letters</h3>
+          <p>Your stories, your questions and conversations
+          that deserve to be heard.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-mark">
+        <strong>ANE.</strong>
+      </div>
+      <div>
+        <div class="section-label">The Brand Behind The Conversation</div>
+        <h2>Real Voices.<br>Real Impact.</h2>
+        <p>
+          Hosted by Petty Rich Bey, Absolutely No Excuses Podcast
+          creates space for authentic discussions, entertainment,
+          meaningful perspectives and plenty of personality.
+        </p>
+        <p>
+          Powered by Bey Mirror Media, ANE is growing beyond
+          the microphone into a broader entertainment and
+          digital media experience.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-label">Be Part Of The Conversation</div>
+      <h2>We Want To Hear From You.</h2>
+      <p>
+        Have a story, a question, a guest suggestion or something
+        worth discussing? There's room at the table.
+      </p>
+      <a class="button" href="mailto:absolutelynoexcusespod@gmail.com">
+        Contact ANE
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>ABSOLUTELY NO EXCUSES.</strong><br>
+      Powered by Bey Mirror Media.</div>
+    <div>© 2026 Absolutely No Excuses Podcast. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
