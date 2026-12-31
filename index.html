@@ -55,6 +55,19 @@
     .voices-copy p{color:var(--muted);font-size:14px;margin:18px 0}
     .cast{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
     .cast span{padding:10px 14px;border:1px solid var(--line);background:var(--surface);font-size:11px;letter-spacing:.7px;color:var(--paper)}
+
+    .voices-section{display:block}
+    .family-heading{margin:12px 0 22px}.family-heading h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(27px,3vw,38px);color:var(--gold);margin-top:7px}.family-heading p{color:var(--muted);font-size:13px;margin-top:8px}
+    .family-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .friends-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .person-card{overflow:hidden;background:linear-gradient(145deg,#17231c,#101612);border:1px solid var(--line);min-width:0}
+    .person-art{height:190px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(72,201,154,.3),transparent 52%),linear-gradient(140deg,#0d6348,#101612);color:var(--gold);font-family:"Playfair Display",Georgia,serif;font-size:44px;font-weight:700;letter-spacing:-2px;border-bottom:1px solid var(--line)}
+    .friend-art{background:radial-gradient(circle at 50% 35%,rgba(230,209,163,.22),transparent 55%),linear-gradient(140deg,#342414,#101612)}
+    .person-info{padding:22px}.person-role{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--mint);font-weight:800}.person-info h3{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.15;margin:9px 0}.person-info h3 span{font-family:"DM Sans",Arial,sans-serif;font-size:12px;color:var(--muted);font-weight:500}.person-info p{font-size:12px;color:var(--muted);margin:0 0 16px}.text-link{display:inline-block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid rgba(230,209,163,.45);padding-bottom:4px}.text-link:hover{color:var(--mint)}
+    .friends-heading{margin-top:65px}
+    @media(max-width:850px){.family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.friends-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.family-grid,.friends-grid{grid-template-columns:1fr}.person-art{height:220px}}
+
     .listen{padding:72px 9%;background:linear-gradient(110deg,#0b6248,#10261b);text-align:center}
     .listen .kicker{color:var(--gold)}.listen h2{margin:12px 0}.listen p{max-width:560px;margin:0 auto 25px;color:#d6e2d9;font-size:14px}
     .listen .button{background:var(--gold)}
@@ -101,9 +114,21 @@
         <article class="show-card"><div class="show-no">06 / COMMUNITY VOICES</div><h3>Dear ANE Letters</h3><p>Questions, stories and real-life situations from the community, brought to the conversation.</p></article>
       </div>
     </section>
-    <section class="voices" id="voices">
-      <div class="voices-mark"><strong>ANE.</strong></div>
-      <div class="voices-copy"><div class="kicker">The people behind the conversation</div><h2>Four voices.<br>One table.</h2><p>Hosted by Petty Rich Bey, the ANE Podcast brings together a cast with different personalities and perspectives. The result: conversations that are never one-note.</p><p>Powered by Bey Mirror Media, ANE is building a broader entertainment and digital media experience — one conversation at a time.</p><div class="cast"><span>Petty Rich Bey</span><span>K-Doc</span><span>E-Flow</span><span>Yoly</span></div></div>
+    <section class="voices-section" id="voices">
+      <div class="section-head"><div><div class="kicker">The people behind the conversation</div><h2>Meet the ANE Family.</h2></div><p class="intro">The voices at the table, the creative minds we welcome, and the friends who make the ANE community bigger.</p></div>
+      <div class="family-heading"><div class="kicker">The core crew</div><h3>Meet the Cast</h3></div>
+      <div class="family-grid cast-grid">
+        <article class="person-card"><div class="person-art">PRB</div><div class="person-info"><div class="person-role">Host &amp; Creator</div><h3>Petty Rich Bey</h3><p>The voice and vision behind Absolutely No Excuses, bringing culture, creativity, and unapologetic conversation to the table.</p></div></article>
+        <article class="person-card"><div class="person-art">K-DOC</div><div class="person-info"><div class="person-role">Cast Member</div><h3>K-Doc <span>(Keith)</span></h3><p>One of the voices bringing personality and perspective to the ANE conversation.</p></div></article>
+        <article class="person-card"><div class="person-art">E-FLOW</div><div class="person-info"><div class="person-role">Cast Member</div><h3>E-Flow <span>(Erica)</span></h3><p>A distinct voice in the mix, adding her own energy and point of view to the table.</p></div></article>
+        <article class="person-card"><div class="person-art">YOLY</div><div class="person-info"><div class="person-role">Cast Member</div><h3>Yolanda <span>(Yoly)</span></h3><p>Part of the ANE family, bringing another perspective to the conversations we share.</p></div></article>
+      </div>
+      <div class="family-heading friends-heading"><div class="kicker">Beyond the mic</div><h3>Friends of the Show</h3><p>Creators, authors, and collaborators whose work and perspectives deserve a place in the conversation.</p></div>
+      <div class="family-grid friends-grid">
+        <article class="person-card friend-card"><div class="person-art friend-art">LQM</div><div class="person-info"><div class="person-role">Author · Artist · Creative Entrepreneur</div><h3>Lawrence Q. Markx</h3><p>ANE special guest and creative voice. Explore his author catalog and discover his published work.</p><a class="text-link" href="https://www.amazon.com/stores/Lawrence-Q.-Markx/author/B0G3M9BF9R" target="_blank" rel="noopener">Explore Lawrence's Books ↗</a></div></article>
+        <article class="person-card friend-card"><div class="person-art friend-art">TW</div><div class="person-info"><div class="person-role">Author · Poet</div><h3>Tré Wharton</h3><p>Author of <em>Grown Folk Business</em>, a poetry collection celebrating grown-folk reflections, creativity, and real-life perspective.</p><a class="text-link" href="https://www.amazon.com/stores/Tre-Wharton/author/B0HJFFCQ9F" target="_blank" rel="noopener">Explore Tré's Books ↗</a></div></article>
+        <article class="person-card friend-card"><div class="person-art friend-art">KD</div><div class="person-info"><div class="person-role">Host · Creator · Collaborator</div><h3>Keyda D</h3><p>Host of <em>Not So Grey Area</em> and a creative collaborator whose conversations bring bold perspectives and honest dialogue.</p><a class="text-link" href="https://www.youtube.com/@NotSoGreyArea" target="_blank" rel="noopener">Watch Not So Grey Area on YouTube ↗</a></div></article>
+      </div>
     </section>
     <section id="newsletter" style="background:#111814;text-align:center;border-top:1px solid rgba(230,209,163,.15);border-bottom:1px solid rgba(230,209,163,.15)">
       <div class="kicker">Stay in the loop</div><h2>Get the ANE newsletter.</h2>
